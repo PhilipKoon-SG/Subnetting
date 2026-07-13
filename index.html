@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPv4 Address Subnetting Tutor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <div class="container">
+    <header class="app-header" id="app-header-page1">
+      <div class="logo">
+        <h1>Subnetting Tutor</h1>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- PAGE 1: INTRODUCTION & CONCEPTS -->
+      <section id="page-1" class="page-view active">
+        <div class="page1-layout">
+          <!-- Sidebar Navigation Left Column -->
+          <aside class="page1-sidebar glass">
+            <h4 class="sidebar-title">Direct Links</h4>
+            <nav class="sidebar-nav">
+              <a href="#" class="sidebar-link" data-target="page2">
+                <span class="link-label">Example 1<br>(num of networks)</span>
+              </a>
+              <a href="#" class="sidebar-link" data-target="page3">
+                <span class="link-label">Example 2<br>(num of hosts)</span>
+              </a>
+              <a href="#" class="sidebar-link" data-target="page4">
+                <span class="link-label">Quiz 1<br>(num of networks)</span>
+              </a>
+              <a href="#" class="sidebar-link" data-target="page5">
+                <span class="link-label">Quiz 2<br>(num of hosts)</span>
+              </a>
+              <a href="#" class="sidebar-link" data-target="page6">
+                <span class="link-label">Subnetting<br>Tutorial</span>
+              </a>
+              <a href="#" class="sidebar-link" data-target="page7">
+                <span class="link-label">Subnetting<br>Quiz</span>
+              </a>
+            </nav>
+          </aside>
+
+          <!-- Main Content Right Column -->
+          <div class="page1-main-content">
+            <div class="card glass intro-card">
+              <p class="section-desc">When subnetting is required, the requirement will be either one of the following:</p>
+              
+              <div class="requirements-container">
+                <div class="requirement-box req-type-1">
+                  <div class="req-number">1</div>
+                  <p class="req-text">Subnet a network to support a <strong>specified number of networks</strong></p>
+                </div>
+                
+                <div class="requirement-separator">or</div>
+                
+                <div class="requirement-box req-type-2">
+                  <div class="req-number">2</div>
+                  <p class="req-text">Subnet a network to support a <strong>specified number of hosts in each network</strong></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card glass statements-card">
+              <h3 class="statements-card-header">Write out and answer the following 4 statements when doing subnetting</h3>
+              <div class="statements-list-vertical">
+                <div class="statement-item">
+                  <span class="stmt-badge">a</span>
+                  <span class="stmt-text">
+                    <strong class="stmt-highlight">Number of borrowed bits</strong>
+                    <span class="stmt-desc-bracketed">(which is the number of bits in mask converted from 0s to 1s)</span>
+                  </span>
+                </div>
+                <div class="statement-item">
+                  <span class="stmt-badge">b</span>
+                  <span class="stmt-text">
+                    <strong class="stmt-highlight">Number of subnets created = 2<sup>(num of borrowed bits)</sup> =</strong>
+                  </span>
+                </div>
+                <div class="statement-item">
+                  <span class="stmt-badge">c</span>
+                  <span class="stmt-text">
+                    <strong class="stmt-highlight">New subnet mask =</strong>
+                  </span>
+                </div>
+                <div class="statement-item">
+                  <span class="stmt-badge">d</span>
+                  <span class="stmt-text">
+                    <strong class="stmt-highlight">Number of IP addresses in subnet = 2<sup>(num of 0s in mask)</sup> =</strong>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card glass rules-card">
+              <h2 class="card-title text-gradient">How to Begin Answering</h2>
+              
+              <div class="rules-flex">
+                <div class="rule-block block-networks">
+                  <div class="block-header">
+                    <h3>For Number of Networks (Type 1)</h3>
+                  </div>
+                  <div class="block-content">
+                    <p>Answer <strong class="rule-highlight"><span class="badge-inline">b</span> Number of subnets created</strong> first.</p>
+                    <p class="rule-detail">Number of subnets must be equal or just greater than the number of networks and must be a power of 2.</p>
+                  </div>
+                </div>
+                
+                <div class="rule-block block-hosts">
+                  <div class="block-header">
+                    <h3>For Number of Hosts (Type 2)</h3>
+                  </div>
+                  <div class="block-content">
+                    <p>Answer <strong class="rule-highlight"><span class="badge-inline">d</span> Number of IP addresses in subnet</strong> first.</p>
+                    <p class="rule-detail">Number of IP addresses must be at least greater than the number of hosts by 2, must be a power of 2 and as close to the number of hosts required as possible.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-footer">
+              <button id="btn-next" class="btn btn-primary btn-glow">
+                <span>Proceed to Practice</span>
+                <span class="btn-arrow">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: PRACTICE 1 (Type 1 Networks) -->
+      <section id="page-2" class="page-view">
+        <header class="practice-header-top">
+          <h2>Now let's practice</h2>
+          <div class="scenario-line">
+            Subnet <strong>192.168.1.0 /24</strong> to support <strong>3 networks</strong>
+            <span class="scenario-type-note">(Type 1, number of networks question)</span>
+          </div>
+        </header>
+
+        <div class="practice-workspace">
+          <!-- The Questions Container -->
+          <div class="questions-list">
+            <!-- Question A: Inline layout -->
+            <div class="question-row glass" id="row-a">
+              <span class="row-badge">a</span>
+              <div class="row-content-inline">
+                <span class="question-label stmt-highlight">Number of borrowed bits =</span>
+                <span class="answer-placeholder" id="placeholder-a"></span>
+              </div>
+            </div>
+
+            <!-- Question B: Split layout -->
+            <div class="question-row glass" id="row-b">
+              <span class="row-badge">b</span>
+              <div class="row-content-split">
+                <div class="question-title stmt-highlight">Number of subnets created</div>
+                <div class="formula-line">
+                  <span class="stmt-highlight">= 2<sup>(num of borrowed bits)</sup> =</span>
+                  <span class="answer-placeholder" id="placeholder-b"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Question C: Inline layout -->
+            <div class="question-row glass" id="row-c">
+              <span class="row-badge">c</span>
+              <div class="row-content-inline">
+                <span class="question-label stmt-highlight">New subnet mask =</span>
+                <span class="answer-placeholder" id="placeholder-c"></span>
+              </div>
+            </div>
+
+            <!-- Question D: Split layout -->
+            <div class="question-row glass" id="row-d">
+              <span class="row-badge">d</span>
+              <div class="row-content-split">
+                <div class="question-title stmt-highlight">Number of IP addresses in subnet</div>
+                <div class="formula-line">
+                  <span class="stmt-highlight">= 2<sup>(num of 0s in mask)</sup> =</span>
+                  <span class="answer-placeholder" id="placeholder-d"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic popup explanations alongside questions -->
+          <div class="popups-container" id="popups-container">
+            
+            <!-- POPUP B -->
+            <div class="popup-note glass" id="popup-b" style="display: none;">
+              <div class="popup-body">
+                <p>Since need to support 3 networks, we answer <span class="stmt-highlight">(b) Number of subnets created</span> first.</p>
+                <p>Networks required = 3</p>
+                <p>Nearest power of 2 greater than 3 is 2<sup>2</sup> = 4.</p>
+              </div>
+              <div class="popup-footer">
+                <button class="popup-next-btn" id="next-from-b">Understood & Next &rarr;</button>
+              </div>
+            </div>
+
+            <!-- POPUP A -->
+            <div class="popup-note glass" id="popup-a" style="display: none;">
+              <div class="popup-body">
+                <p>This 2 comes from the num of borrowed bits in statement (b). Below shows how the subnet mask changes in binary format</p>
+                <div class="binary-block">
+                  <div class="binary-label">Given mask = /24</div>
+                  <div class="binary-value">1111 1111. 1111 1111. 1111 1111. 0000 0000</div>
+                </div>
+                <div class="binary-block">
+                  <div class="binary-label">2 borrowed bits = /26</div>
+                  <div class="binary-value">1111 1111. 1111 1111. 1111 1111. <span class="borrow-highlight">11</span>00 0000</div>
+                </div>
+              </div>
+              <div class="popup-footer">
+                <button class="popup-next-btn" id="next-from-a">Understood & Next &rarr;</button>
+              </div>
+            </div>
+
+            <!-- POPUP C -->
+            <div class="popup-note glass" id="popup-c" style="display: none;">
+              <div class="popup-body">
+                <p class="single-line-text">New subnet mask = /24 (given mask) + 2 = /26</p>
+                <p class="single-line-text">2 comes from number of borrowed bits</p>
+                <div class="binary-block">
+                  <div class="binary-label">Given mask = /24</div>
+                  <div class="binary-value">1111 1111. 1111 1111. 1111 1111. 0000 0000</div>
+                </div>
+                <div class="binary-block">
+                  <div class="binary-label">2 borrowed bits = /26</div>
+                  <div class="binary-value">1111 1111. 1111 1111. 1111 1111. <span class="borrow-highlight">11</span>00 0000</div>
+                </div>
+              </div>
+              <div class="popup-footer">
+                <button class="popup-next-btn" id="next-from-c">Understood & Next &rarr;</button>
+              </div>
+            </div>
+
+            <!-- POPUP D -->
+            <div class="popup-note glass" id="popup-d" style="display: none;">
+              <div class="popup-body">
+                <p class="single-line-text">Num of 0s in new mask = 32-26=6</p>
+                <p>Below shows the new mask in binary format which shows 6 0s</p>
+                <div class="binary-display-container-small">
+                  <div class="binary-mask-single-line" id="binary-mask-display">
+                    <!-- Javascript will populate this with color-coded bits on a single line -->
+                  </div>
+                </div>
+              </div>
+              <div class="popup-footer">
+                <button class="popup-next-btn" id="finish-practice">Understood & Next &rarr;</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="practice-footer" id="practice-completed-card" style="display: none;">
+          <div class="card glass success-card">
+            <h3>🎉 Subnetting Practice Completed!</h3>
+            <p>You have successfully completed the step-by-step tutorial. You can restart the guide to review again.</p>
+            <div class="success-buttons" style="display: flex; gap: 0.75rem; margin-top: 0.5rem;">
+              <button id="btn-restart" class="btn btn-secondary">Restart Practice</button>
+              <button id="btn-next-practice" class="btn btn-primary">Proceed to Next Practice &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-footer">
+          <button id="btn-prev-page" class="btn btn-outline">&larr; Back to Introduction</button>
+        </div>
+      </section>
+
+      <!-- PAGE 3: PRACTICE 2 (Type 2 Hosts) -->
+      <section id="page-3" class="page-view">
+        <header class="practice-header-top">
+          <h2>Let's practice again with a different requirement</h2>
+          <div class="scenario-line">
+            Subnet <strong>192.168.1.0/24</strong> to support <strong>20 hosts</strong>
+            <span class="scenario-type-note">(Type 2, number of hosts question)</span>
+          </div>
+        </header>
+
+        <div class="practice-workspace">
+          <!-- The Questions Container -->
+          <div class="questions-list">
+            <!-- Question A: Inline layout -->
+            <div class="question-row glass" id="row-p3-a">
+              <span class="row-badge">a</span>
+              <div class="row-content-inline">
+                <span class="question-label stmt-highlight">Number of borrowed bits =</span>
+                <span class="answer-placeholder" id="placeholder-p3-a"></span>
+              </div>
+            </div>
+
+            <!-- Question B: Split layout -->
+            <div class="question-row glass" id="row-p3-b">
+              <span class="row-badge">b</span>
+              <div class="row-content-split">
+                <div class="question-title stmt-highlight">Number of subnets created</div>
+                <div class="formula-line">
+                  <span class="stmt-highlight">= 2<sup>(num of borrowed bits)</sup> =</span>
+                  <span class="answer-placeholder" id="placeholder-p3-b"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Question C: Inline layout -->
+            <div class="question-row glass" id="row-p3-c">
+              <span class="row-badge">c</span>
+              <div class="row-content-inline">
+                <span class="question-label stmt-highlight">New subnet mask =</span>
+                <span class="answer-placeholder" id="placeholder-p3-c"></span>
+              </div>
+            </div>
+
+            <!-- Question D: Split layout -->
+            <div class="question-row glass" id="row-p3-d">
+              <span class="row-badge">d</span>
+              <div class="row-content-split">
+                <div class="question-title stmt-highlight">Number of IP addresses in subnet</div>
+                <div class="formula-line">
+                  <span class="stmt-highlight">= 2<sup>(num of 0s in mask)</sup> =</span>
+                  <span class="answer-placeholder" id="placeholder-p3-d"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic popup explanations alongside questions -->
+          <div class="popups-container" id="popups-container-p3">
+            
+            <!-- POPUP D (Page 3) - Answered First! -->
+            <div class="popup-note glass" id="popup-p3-d" style="display: none;">
+              <div class="popup-body">
+                <p>Since need to support 20 hosts, we answer <span class="stmt-highlight">(d) Number of IP addresses in subnet</span> first.</p>
+                <p>Hosts required = 20</p>
+                <p>Minimum IP addresses needed = 20 + 2 = 22</p>
+                <p>Nearest power of 2 greater than or equal to 22 is 2<sup>5</sup> = 32.</p>
+              </div>
+              <div class="popup-footer">
+                <button class="popup-next-btn" id="next-from-p3-d">Understood & Next &rarr;</button>
+              </div>
+            </div>
+
+            <!-- POPUP C (Page 3) - Answered Second (Correction) -->
+            <div class="popup-note glass" id="popup-p3-c" style="display: none;">
+              <div class="popup-body">
+                <p>Since there are 5 zeros in the mask from (d), the new subnet mask is 32 - 5 = /27</p>
+                <div class="binary-block">
+                  <div class="binary-label">Given mask = /24</div>
+                  <div class="binary-value">1111 1111. 1111 1111. 1111 1111. 0000 0000</div>
+                </div>
+                <div class="binary-block">
+                  <div class="binary-label">NEW MASK=/27  (5 0s kept, 3 0s converted to 1s)</div>
+                  <div class="binary-value">1111 1111. 1111 1111. 1111 1111. <span class="borrow-orange">111</span><span class="zero-highlight">0 0000</span></div>
+                </div>
+              </div>
+              <div class="popup-footer">
+                <button class="popup-next-btn" id="next-from-p3-c">Understood & Next &rarr;</button>
+              </div>
+            </div>
+
+            <!-- POPUP A (Page 3) - Answered Third (Correction) -->
+            <div class="popup-note glass" id="popup-p3-a" style="display: none;">
+              <div class="popup-body">
+                <p>Since original mask is /24 and new mask is /27, the number of borrowed bits is 27 - 24 = 3</p>
+                <div class="binary-block">
+                  <div class="binary-label">Given mask = /24</div>
+                  <div class="binary-value">1111 1111. 1111 1111. 1111 1111. 0000 0000</div>
+                </div>
+                <div class="binary-block">
+                  <div class="binary-label">3 borrowed bits = /27</div>
+                  <div class="binary-value">1111 1111. 1111 1111. 1111 1111. <span class="borrow-highlight">111</span>0 0000</div>
+                </div>
+              </div>
+              <div class="popup-footer">
+                <button class="popup-next-btn" id="next-from-p3-a">Understood & Next &rarr;</button>
+              </div>
+            </div>
+
+            <!-- POPUP B (Page 3) - Answered Fourth -->
+            <div class="popup-note glass" id="popup-p3-b" style="display: none;">
+              <div class="popup-body">
+                <p>Num of borrowed bits = 3</p>
+                <p>Number of subnets created = 2<sup>3</sup> = 8</p>
+              </div>
+              <div class="popup-footer">
+                <button class="popup-next-btn" id="finish-p3-practice">Understood & Finish Practice &rarr;</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="practice-footer" id="practice-p3-completed-card" style="display: none;">
+          <div class="card glass success-card">
+            <h3>🎉 Subnetting Practice 2 Completed!</h3>
+            <p>You have successfully completed the Type 2 (Hosts required) practice. You can restart the guide to review again.</p>
+            <div class="success-buttons" style="display: flex; gap: 0.75rem; margin-top: 0.5rem;">
+              <button id="btn-restart-p3" class="btn btn-secondary">Restart Practice</button>
+              <button id="btn-to-page4" class="btn btn-primary">Proceed to Quiz &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-footer">
+          <button id="btn-prev-page-p3" class="btn btn-outline">&larr; Back to Practice 1</button>
+        </div>
+      </section>
+
+      <!-- PAGE 4: INTERACTIVE QUIZ (Type 1 Networks) -->
+      <section id="page-4" class="page-view">
+        <header class="practice-header-top">
+          <h2>Test Your Knowledge</h2>
+          <div class="scenario-line">
+            Subnet <strong>192.168.5.0 /24</strong> to support <strong>7 networks</strong>
+            <span class="scenario-type-note">(Type 1, number of networks question)</span>
+          </div>
+        </header>
+
+        <div class="practice-workspace p4-workspace">
+          <!-- The Questions Container with Inputs -->
+          <div class="questions-list p4-questions-list">
+            <!-- Question A: Inline layout -->
+            <div class="question-row glass p4-row" id="row-p4-a">
+              <span class="row-badge">a</span>
+              <div class="row-content-inline">
+                <span class="question-label stmt-highlight">Number of borrowed bits =</span>
+                <div class="p4-input-group">
+                  <input type="text" id="input-p4-a" class="p4-input" placeholder="Your answer" autocomplete="off">
+                  <button class="btn-check" id="btn-check-p4-a">Check</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Question B: Split layout -->
+            <div class="question-row glass p4-row" id="row-p4-b">
+              <span class="row-badge">b</span>
+              <div class="row-content-split">
+                <div class="question-title stmt-highlight">Number of subnets created</div>
+                <div class="formula-line">
+                  <span class="stmt-highlight">= 2<sup>(num of borrowed bits)</sup> =</span>
+                  <div class="p4-input-group">
+                    <input type="text" id="input-p4-b" class="p4-input" placeholder="Your answer" autocomplete="off">
+                    <button class="btn-check" id="btn-check-p4-b">Check</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Question C: Inline layout -->
+            <div class="question-row glass p4-row" id="row-p4-c">
+              <span class="row-badge">c</span>
+              <div class="row-content-inline">
+                <span class="question-label stmt-highlight">New subnet mask =</span>
+                <div class="p4-input-group">
+                  <input type="text" id="input-p4-c" class="p4-input" placeholder="Your answer" autocomplete="off">
+                  <button class="btn-check" id="btn-check-p4-c">Check</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Question D: Split layout -->
+            <div class="question-row glass p4-row" id="row-p4-d">
+              <span class="row-badge">d</span>
+              <div class="row-content-split">
+                <div class="question-title stmt-highlight">Number of IP addresses in subnet</div>
+                <div class="formula-line">
+                  <span class="stmt-highlight">= 2<sup>(num of 0s in mask)</sup> =</span>
+                  <div class="p4-input-group">
+                    <input type="text" id="input-p4-d" class="p4-input" placeholder="Your answer" autocomplete="off">
+                    <button class="btn-check" id="btn-check-p4-d">Check</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="practice-footer" id="practice-p4-completed-card" style="display: none;">
+          <div class="card glass success-card">
+            <h3>🎉 Interactive Quiz Completed!</h3>
+            <p>Congratulations! You have successfully answered all four statements in the correct subnetting order.</p>
+            <div class="success-buttons" style="display: flex; gap: 0.75rem; margin-top: 0.5rem;">
+              <button id="btn-restart-p4" class="btn btn-secondary">Restart Quiz</button>
+              <button id="btn-to-page5" class="btn btn-primary">Proceed to Quiz 2 &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-footer">
+          <button id="btn-prev-page-p4" class="btn btn-outline">&larr; Back to Practice 2</button>
+        </div>
+      </section>
+
+      <!-- PAGE 5: INTERACTIVE QUIZ 2 (Type 2 Hosts) -->
+      <section id="page-5" class="page-view">
+        <header class="practice-header-top">
+          <h2>Test Your Knowledge - Quiz 2</h2>
+          <div class="scenario-line">
+            Subnet <strong>192.168.7.0 /24</strong> to support <strong>10 hosts</strong>
+            <span class="scenario-type-note">(Type 2, number of hosts question)</span>
+          </div>
+        </header>
+
+        <div class="practice-workspace p5-workspace">
+          <!-- The Questions Container with Inputs -->
+          <div class="questions-list p5-questions-list">
+            <!-- Question A: Inline layout -->
+            <div class="question-row glass p5-row" id="row-p5-a">
+              <span class="row-badge">a</span>
+              <div class="row-content-inline">
+                <span class="question-label stmt-highlight">Number of borrowed bits =</span>
+                <div class="p5-input-group">
+                  <input type="text" id="input-p5-a" class="p5-input" placeholder="Your answer" autocomplete="off">
+                  <button class="btn-check" id="btn-check-p5-a">Check</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Question B: Split layout -->
+            <div class="question-row glass p5-row" id="row-p5-b">
+              <span class="row-badge">b</span>
+              <div class="row-content-split">
+                <div class="question-title stmt-highlight">Number of subnets created</div>
+                <div class="formula-line">
+                  <span class="stmt-highlight">= 2<sup>(num of borrowed bits)</sup> =</span>
+                  <div class="p5-input-group">
+                    <input type="text" id="input-p5-b" class="p5-input" placeholder="Your answer" autocomplete="off">
+                    <button class="btn-check" id="btn-check-p5-b">Check</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Question C: Inline layout -->
+            <div class="question-row glass p5-row" id="row-p5-c">
+              <span class="row-badge">c</span>
+              <div class="row-content-inline">
+                <span class="question-label stmt-highlight">New subnet mask =</span>
+                <div class="p5-input-group">
+                  <input type="text" id="input-p5-c" class="p5-input" placeholder="Your answer" autocomplete="off">
+                  <button class="btn-check" id="btn-check-p5-c">Check</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Question D: Split layout -->
+            <div class="question-row glass p5-row" id="row-p5-d">
+              <span class="row-badge">d</span>
+              <div class="row-content-split">
+                <div class="question-title stmt-highlight">Number of IP addresses in subnet</div>
+                <div class="formula-line">
+                  <span class="stmt-highlight">= 2<sup>(num of 0s in mask)</sup> =</span>
+                  <div class="p5-input-group">
+                    <input type="text" id="input-p5-d" class="p5-input" placeholder="Your answer" autocomplete="off">
+                    <button class="btn-check" id="btn-check-p5-d">Check</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="practice-footer" id="practice-p5-completed-card" style="display: none;">
+          <div class="card glass success-card">
+            <h3>🎉 Interactive Quiz 2 Completed!</h3>
+            <p>Congratulations! You have successfully completed both guided practices and interactive quizzes!</p>
+            <div class="success-buttons" style="display: flex; gap: 0.75rem; margin-top: 0.5rem;">
+              <button id="btn-restart-p5" class="btn btn-secondary">Restart Quiz 2</button>
+              <button id="btn-to-page6" class="btn btn-primary">Proceed to Subnet Table Tutorial &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-footer">
+          <button id="btn-prev-page-p5" class="btn btn-outline">&larr; Back to Quiz 1</button>
+        </div>
+      </section>
+
+      <!-- PAGE 6: SUBNETTING TABLE TUTORIAL -->
+      <section id="page-6" class="page-view">
+        <header class="practice-header-top">
+          <h2>Now we learn how to subnet by filling up the subnet table</h2>
+          <div class="scenario-line">
+            Requirement: Subnet <strong>192.168.1.0 /24</strong> to support <strong>5 networks</strong>
+          </div>
+          <div class="quiz1-statements-recap glass" style="margin-top: 0.5rem; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); font-size: 0.85rem; line-height: 1.4; background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.04);">
+            <div style="font-weight: 700; color: #a5b4fc; margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.75rem;">4 Statements answered as follow:</div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: nowrap; font-size: 0.8rem;">
+              <div>a) Borrowed bits = <strong class="stmt-highlight">3</strong></div>
+              <div>b) Subnets created = <strong class="stmt-highlight">8</strong> (2<sup>3</sup>)</div>
+              <div>c) New subnet mask = <strong class="stmt-highlight">/27</strong></div>
+              <div>d) Number of IP addresses = <strong class="stmt-highlight">32</strong> (2<sup>5</sup>)</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="table-tutorial-workspace" style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1rem; position: relative;">
+          
+          <!-- Floating Explanation Pop-up Box -->
+          <div class="table-popup-box glass" id="table-popup-box" style="display: none; position: absolute; z-index: 100;">
+            <div class="table-popup-arrow"></div>
+            <div class="table-popup-content" id="table-popup-text"></div>
+          </div>
+
+          <!-- Table Wrapper (for overflow scroll on mobile) -->
+          <div class="table-wrapper" style="width: 100%; overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border-glass); box-shadow: var(--shadow-main); background: rgba(5,6,9,0.3);">
+            <table class="subnet-table" style="width: 100%; border-collapse: collapse; text-align: center; font-family: var(--font-mono); font-size: 0.88rem;">
+              <thead>
+                <tr style="background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--border-glass);">
+                  <th style="padding: 0.75rem 0.5rem; font-family: var(--font-family); font-weight: 700; color: #a5b4fc; font-size: 0.85rem; border-right: 1px solid var(--border-glass); width: 8%;">S/N</th>
+                  <th style="padding: 0.75rem 0.5rem; font-family: var(--font-family); font-weight: 700; color: #a5b4fc; font-size: 0.85rem; border-right: 1px solid var(--border-glass); width: 25%;">Subnet ID or NW Address</th>
+                  <th style="padding: 0.75rem 0.5rem; font-family: var(--font-family); font-weight: 700; color: #a5b4fc; font-size: 0.85rem; border-right: 1px solid var(--border-glass); width: 22%;">1<sup>st</sup> Usable</th>
+                  <th style="padding: 0.75rem 0.5rem; font-family: var(--font-family); font-weight: 700; color: #a5b4fc; font-size: 0.85rem; border-right: 1px solid var(--border-glass); width: 22%;">Last Usable</th>
+                  <th style="padding: 0.75rem 0.5rem; font-family: var(--font-family); font-weight: 700; color: #a5b4fc; font-size: 0.85rem; width: 23%;">Broadcast</th>
+                </tr>
+              </thead>
+              <tbody id="subnet-table-body">
+                <!-- Javascript will populate rows 0 to 7 here -->
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- Tutorial Step Controls -->
+          <div class="table-controls-row" style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.25rem;">
+            <button id="btn-prev-step-p6" class="btn btn-outline" style="padding: 0.4rem 0.85rem; font-size: 0.85rem;">
+              &larr; Previous Step
+            </button>
+            <div id="table-step-indicator" style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); font-family: var(--font-family);">
+              Step 1 of 7
+            </div>
+            <button id="btn-next-step-p6" class="btn btn-primary btn-glow" style="padding: 0.4rem 1.1rem; font-size: 0.88rem;">
+              <span>Next Step</span>
+              <span class="btn-arrow">&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="practice-footer" id="practice-p6-completed-card" style="display: none; margin-top: 1rem;">
+          <div class="card glass success-card">
+            <h3>🎉 Subnet Table Tutorial Completed!</h3>
+            <div style="color: #ff7a00; font-weight: 500; font-size: 0.92rem; line-height: 1.6; margin-top: 0.25rem; margin-bottom: 0.75rem;">
+              Note: Subnet ID or NW Address and BroadCast address cannot be used on host. Only the range of IP addresses from 1st Usable to Last Usable can be used.
+              <div style="display: block; white-space: nowrap; font-weight: 700; margin-top: 0.4rem;" class="formula-blink">
+                Hence Number of Useable IP = Number of IP addresses (in statement d) - 2.
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.75rem; margin-top: 0.5rem;">
+              <button id="btn-restart-p6" class="btn btn-secondary">Restart Guide</button>
+              <button id="btn-back-to-home" class="btn btn-primary">Return to Home Screen</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-footer" style="margin-top: 0.75rem;">
+          <button id="btn-prev-page-p6" class="btn btn-outline">&larr; Back to Quiz 2</button>
+        </div>
+      </section>
+
+      <!-- PAGE 7: CUSTOM SUBNETTING PLAYGROUND -->
+      <section id="page-7" class="page-view">
+        <header class="practice-header-top" id="p7-main-header">
+          <h2>Let us do subnetting now as per your own requirement</h2>
+        </header>
+
+        <!-- Dynamic Requirement Header (visible during quiz and table) -->
+        <div id="p7-requirement-display" class="scenario-line" style="display: none; margin-bottom: 0.75rem; font-size: 1.05rem;">
+          <!-- Will be filled dynamically -->
+        </div>
+
+        <div class="practice-workspace p7-workspace" style="grid-template-columns: 1fr;">
+          <!-- Setup Container: Choice between Networks and Hosts -->
+          <div id="p7-setup-container" class="card glass" style="display: flex; flex-direction: column; gap: 1rem; align-items: center; text-align: center; padding: 1.5rem;">
+            <p class="section-desc" style="font-size: 1.05rem; font-weight: 500;">Do you want to subnet based on number of networks requirements or based on number of hosts requirement?</p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 0.5rem;">
+              <button id="btn-p7-type-nets" class="btn btn-primary btn-glow">
+                <span>Subnet based on number of networks</span>
+              </button>
+              <button id="btn-p7-type-hosts" class="btn btn-primary btn-glow">
+                <span>Subnet based on number of hosts</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Form Container: Network Input (initially hidden) -->
+          <div id="p7-form-nets" class="card glass" style="display: none; padding: 1.5rem;">
+            <h3 style="margin-bottom: 1rem; font-size: 1.1rem; color: #a5b4fc;">Enter your networks constraint</h3>
+            <div class="p7-form-row" style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem; font-size: 1rem; line-height: 2;">
+              <span>Your requirement: Subnet</span>
+              <input type="text" id="input-p7-net-ip" class="p7-inline-input" placeholder="192.168.1.0/24" style="width: 180px;" autocomplete="off">
+              <span>to support</span>
+              <input type="text" id="input-p7-net-subnets" class="p7-inline-input" placeholder="5" style="width: 70px;" autocomplete="off">
+              <span>networks.</span>
+            </div>
+            <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+              <button id="btn-p7-net-back" class="btn btn-outline">Change Type</button>
+              <button id="btn-p7-net-submit" class="btn btn-primary btn-glow">Submit</button>
+            </div>
+          </div>
+
+          <!-- Form Container: Host Input (initially hidden) -->
+          <div id="p7-form-hosts" class="card glass" style="display: none; padding: 1.5rem;">
+            <h3 style="margin-bottom: 1rem; font-size: 1.1rem; color: #a5b4fc;">Enter your hosts constraint</h3>
+            <div class="p7-form-row" style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem; font-size: 1rem; line-height: 2;">
+              <span>Your requirement: Subnet</span>
+              <input type="text" id="input-p7-host-ip" class="p7-inline-input" placeholder="192.168.1.0/24" style="width: 180px;" autocomplete="off">
+              <span>to support</span>
+              <input type="text" id="input-p7-host-hosts" class="p7-inline-input" placeholder="20" style="width: 70px;" autocomplete="off">
+              <span>hosts in each network.</span>
+            </div>
+            <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+              <button id="btn-p7-host-back" class="btn btn-outline">Change Type</button>
+              <button id="btn-p7-host-submit" class="btn btn-primary btn-glow">Submit</button>
+            </div>
+          </div>
+
+          <!-- Quiz Container: 4 Statements input fields (initially hidden) -->
+          <div id="p7-quiz-container" class="questions-list p7-questions-list" style="display: none; max-width: 650px; margin: 0 auto;">
+            <!-- Question A -->
+            <div class="question-row glass p7-row" id="row-p7-a">
+              <span class="row-badge">a</span>
+              <div class="row-content-inline">
+                <span class="question-label stmt-highlight">Number of borrowed bits =</span>
+                <div class="p7-input-group">
+                  <input type="text" id="input-p7-a" class="p7-input" placeholder="Your answer" autocomplete="off">
+                  <button class="btn-check" id="btn-check-p7-a">Check</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Question B -->
+            <div class="question-row glass p7-row" id="row-p7-b">
+              <span class="row-badge">b</span>
+              <div class="row-content-split">
+                <div class="question-title stmt-highlight">Number of subnets created</div>
+                <div class="formula-line">
+                  <span class="stmt-highlight">= 2<sup>(num of borrowed bits)</sup> =</span>
+                  <div class="p7-input-group">
+                    <input type="text" id="input-p7-b" class="p7-input" placeholder="Your answer" autocomplete="off">
+                    <button class="btn-check" id="btn-check-p7-b">Check</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Question C -->
+            <div class="question-row glass p7-row" id="row-p7-c">
+              <span class="row-badge">c</span>
+              <div class="row-content-inline">
+                <span class="question-label stmt-highlight">New subnet mask =</span>
+                <div class="p7-input-group">
+                  <input type="text" id="input-p7-c" class="p7-input" placeholder="Your answer" autocomplete="off">
+                  <button class="btn-check" id="btn-check-p7-c">Check</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Question D -->
+            <div class="question-row glass p7-row" id="row-p7-d">
+              <span class="row-badge">d</span>
+              <div class="row-content-split">
+                <div class="question-title stmt-highlight">Number of IP addresses in subnet</div>
+                <div class="formula-line">
+                  <span class="stmt-highlight">= 2<sup>(num of 0s in mask)</sup> =</span>
+                  <div class="p7-input-group">
+                    <input type="text" id="input-p7-d" class="p7-input" placeholder="Your answer" autocomplete="off">
+                    <button class="btn-check" id="btn-check-p7-d">Check</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table Container: Interactive Table (initially hidden) -->
+          <div id="p7-table-container" style="display: none; width: 100%; margin-top: 1rem; position: relative;">
+            <div style="font-weight: 700; color: #a5b4fc; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.8rem;">
+              Fill in the Subnetting Table below in the correct sequence. Press ENTER after filling up each cell
+            </div>
+            <!-- Table Wrapper -->
+            <div class="table-wrapper" style="width: 100%; overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border-glass); box-shadow: var(--shadow-main); background: rgba(5,6,9,0.3);">
+              <table class="subnet-table" style="width: 100%; border-collapse: collapse; text-align: center; font-family: var(--font-mono); font-size: 0.88rem;">
+                <thead>
+                  <tr style="background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--border-glass);">
+                    <th style="padding: 0.75rem 0.5rem; font-family: var(--font-family); font-weight: 700; color: #a5b4fc; font-size: 0.85rem; border-right: 1px solid var(--border-glass); width: 8%;">S/N</th>
+                    <th style="padding: 0.75rem 0.5rem; font-family: var(--font-family); font-weight: 700; color: #a5b4fc; font-size: 0.85rem; border-right: 1px solid var(--border-glass); width: 25%;">Subnet ID or NW Address</th>
+                    <th style="padding: 0.75rem 0.5rem; font-family: var(--font-family); font-weight: 700; color: #a5b4fc; font-size: 0.85rem; border-right: 1px solid var(--border-glass); width: 22%;">1<sup>st</sup> Usable</th>
+                    <th style="padding: 0.75rem 0.5rem; font-family: var(--font-family); font-weight: 700; color: #a5b4fc; font-size: 0.85rem; border-right: 1px solid var(--border-glass); width: 22%;">Last Usable</th>
+                    <th style="padding: 0.75rem 0.5rem; font-family: var(--font-family); font-weight: 700; color: #a5b4fc; font-size: 0.85rem; width: 23%;">Broadcast</th>
+                  </tr>
+                </thead>
+                <tbody id="p7-subnet-table-body">
+                  <!-- Dynamically populated rows with inputs -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Completion Success Card (initially hidden) -->
+        <div class="practice-footer" id="p7-completed-card" style="display: none; margin-top: 1rem;">
+          <div class="card glass success-card">
+            <h3>🎉 Custom Subnetting Completed!</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">You have successfully entered, solved, and fully populated your custom subnetting requirement!</p>
+            <div style="display: flex; gap: 0.75rem; margin-top: 0.5rem;">
+              <button id="btn-restart-p7" class="btn btn-secondary">Start New Subnet</button>
+              <button id="btn-back-home-p7" class="btn btn-primary">Return to Home Screen</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Footer -->
+        <div class="action-footer" style="margin-top: 0.75rem;">
+          <button id="btn-prev-page-p7" class="btn btn-outline">&larr; Return to Choice</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Flying animation token -->
+  <div class="flying-token" id="flying-token"></div>
+
+  <!-- Custom Popup Modal overlay for Quiz Feedbacks & Hints -->
+  <div class="modal-overlay" id="p4-modal-overlay">
+    <div class="modal-card glass">
+      <div class="modal-title" id="p4-modal-title">Wrong Answer</div>
+      <div class="modal-body" id="p4-modal-text">
+        Please enter the correct answer.
+      </div>
+      <div class="modal-buttons" id="p4-modal-buttons">
+        <!-- Buttons will be dynamically populated/configured by Javascript -->
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
